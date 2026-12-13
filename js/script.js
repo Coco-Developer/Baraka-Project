@@ -105,7 +105,7 @@ if (ctForm) {
     var status = document.getElementById('formStatus');
 
     if (!nombre || !email || !telefono || !mensaje) {
-      status.textContent = 'Por favor completa todos los campos.';
+      status.textContent = 'Completá todos los campos.';
       status.className = 'ct-form-status error';
       status.style.display = 'block';
       return;
@@ -113,13 +113,13 @@ if (ctForm) {
 
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!emailOk) {
-      status.textContent = 'Por favor ingresá un email válido.';
+      status.textContent = 'Ingresá un email válido.';
       status.className = 'ct-form-status error';
       status.style.display = 'block';
       return;
     }
 
-    var text = 'Hola! Soy ' + nombre + '.\n\nMensaje: ' + mensaje + '\n\n';
+    var text = '¡Hola! Soy ' + nombre + '.\n\nMensaje: ' + mensaje + '\n\n';
     if (email) text += 'Email: ' + email + '\n';
     if (telefono) text += 'Teléfono: ' + telefono + '\n';
 
@@ -159,7 +159,7 @@ document.querySelectorAll('.pack-card[data-pack-name]').forEach(function (card) 
   });
 
   // Mensaje conciso y práctico
-  var message = 'Hola! Quiero encargar: ' + packName + '.\n\n';
+  var message = '¡Hola! Quiero encargar: ' + packName + '.\n\n';
   message += items.map(function (item) { return '- ' + item; }).join('\n');
   if (packPrice) message += '\n\nTotal: ' + packPrice;
   link.href = buildWhatsAppUrl(message);
@@ -334,11 +334,11 @@ if (customPackGrid) {
       return;
     }
 
-    customPackMeta.textContent = selectedLines.length + ' producto(s) en tu selección.';
+    customPackMeta.textContent = selectedLines.length + (selectedLines.length === 1 ? ' producto' : ' productos') + ' en tu selección.';
     customPackOrder.classList.remove('disabled');
     customPackOrder.setAttribute('aria-disabled', 'false');
 
-    var message = 'Hola! Quiero encargar una picada personalizada:\n\n';
+    var message = '¡Hola! Quiero encargar una picada personalizada:\n\n';
     message += selectedLines.map(function (line) { return '- ' + line; }).join('\n');
     message += '\n\nTotal: ' + formatCurrency(total);
     customPackOrder.href = buildWhatsAppUrl(message);
